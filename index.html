@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day Discipline Marathon</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --fg: #f5f5f5;
+    --accent: #ff2d2d;
+    --accent2: #ffcc00;
+    --card: #141414;
+    --border: #2a2a2a;
+    --muted: #888;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+
+  .pulse-border {
+    animation: pulseBorder 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseBorder {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,45,45,0.4); }
+    50% { box-shadow: 0 0 40px 10px rgba(255,45,45,0.15); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes glitch {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(-3px, 3px); }
+    40% { transform: translate(3px, -3px); }
+    60% { transform: translate(-2px, -2px); }
+    80% { transform: translate(2px, 2px); }
+  }
+
+  @keyframes stripeMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 29px,
+        rgba(255,45,45,0.03) 29px,
+        rgba(255,45,45,0.03) 30px
+      );
+    background-size: 60px 60px;
+    animation: stripeMove 4s linear infinite;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(255,45,45,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    padding: 0.4rem 1.2rem;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: slideUp 0.6s ease-out both;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    animation: slideUp 0.6s ease-out 0.1s both;
+  }
+
+  .hero h1 .highlight {
+    color: var(--accent);
+    display: inline-block;
+  }
+
+  .hero h1 .outline {
+    -webkit-text-stroke: 3px var(--fg);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--muted);
+    max-width: 600px;
+    margin-top: 1.5rem;
+    animation: slideUp 0.6s ease-out 0.2s both;
+  }
+
+  .countdown-section {
+    margin-top: 3rem;
+    animation: slideUp 0.6s ease-out 0.3s both;
+  }
+
+  .countdown-label {
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+  }
+
+  .countdown {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .countdown-unit {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    min-width: 100px;
+    text-align: center;
+  }
+
+  .countdown-unit .number {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .countdown-unit .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  .cta {
+    margin-top: 3rem;
+    animation: slideUp 0.6s ease-out 0.4s both;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--fg);
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 1.1rem 3rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+
+  .cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255,45,45,0.4);
+  }
+
+  .cta-button:active { transform: scale(0.98); }
+
+  .cta-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+
+  section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .rule-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 2rem;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .rule-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .rule-card .rule-num {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    opacity: 0.3;
+  }
+
+  .rule-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+    text-transform: uppercase;
+  }
+
+  .rule-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .stakes {
+    text-align: center;
+    background: var(--card);
+    border: 2px solid var(--accent);
+    padding: 3rem 2rem;
+    margin: 0 auto;
+    max-width: 800px;
+  }
+
+  .stakes h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .stakes h2 .accent { color: var(--accent); }
+
+  .stakes p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .stakes .big-number {
+    font-size: clamp(4rem, 10vw, 7rem);
+    font-weight: 900;
+    color: var(--accent2);
+    line-height: 1;
+    margin: 1rem 0;
+  }
+
+  .faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--fg);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: left;
+    padding: 1.5rem 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.2s;
+  }
+
+  .faq-question:hover { color: var(--accent); }
+
+  .faq-question .icon {
+    font-size: 1.5rem;
+    font-weight: 900;
+    transition: transform 0.3s;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-left: 1rem;
+  }
+
+  .faq-item.active .faq-question .icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 300px;
+    padding-bottom: 1.5rem;
+  }
+
+  .faq-answer p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .footer-cta {
+    text-align: center;
+    padding: 6rem 2rem;
+    position: relative;
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 29px,
+        rgba(255,204,0,0.03) 29px,
+        rgba(255,204,0,0.03) 30px
+      );
+    background-size: 60px 60px;
+    animation: stripeMove 4s linear infinite;
+  }
+
+  .footer-cta h2 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .footer-cta h2 .glow {
+    color: var(--accent);
+  }
+
+  .footer-cta p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-badge">Starts Soon</span>
+  <h1>
+    <span class="highlight">30</span> Days<br>
+    <span class="outline">Zero</span> Excuses
+  </h1>
+  <p class="hero-sub">The most brutal self-discipline marathon on the internet. No shortcuts. No mercy. Just results.</p>
+
+  <div class="countdown-section">
+    <div class="countdown-label">Time Until Launch</div>
+    <div class="countdown pulse-border" id="countdown">
+      <div class="countdown-unit">
+        <div class="number" id="days">00</div>
+        <div class="label">Days</div>
+      </div>
+      <div class="countdown-unit">
+        <div class="number" id="hours">00</div>
+        <div class="label">Hours</div>
+      </div>
+      <div class="countdown-unit">
+        <div class="number" id="minutes">00</div>
+        <div class="label">Minutes</div>
+      </div>
+      <div class="countdown-unit">
+        <div class="number" id="seconds">00</div>
+        <div class="label">Seconds</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <button class="cta-button" onclick="document.querySelector('.stakes').scrollIntoView({behavior:'smooth'})">Enter the Arena</button>
+    <p class="cta-sub">Free. Forever. But it will cost you your comfort.</p>
+  </div>
+</div>
+
+<section id="rules">
+  <div class="section-label">The Protocol</div>
+  <h2 class="section-title">The Rules Are<br>Non-Negotiable</h2>
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-num">01</div>
+      <h3>5 AM Wake-Up</h3>
+      <p>Every single day. No snooze. No exceptions. Your alarm rings — you're vertical. That's rule one.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">02</div>
+      <h3>Cold Shower</h3>
+      <p>Minimum 2 minutes of cold water to start your day. Discomfort is the doorway to growth.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">03</div>
+      <h3>1 Hour Exercise</h3>
+      <p>Sweat every day. Lift, run, or train. Your body is the foundation everything else is built on.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">04</div>
+      <h3>Zero Social Media</h3>
+      <p>Delete the apps. All 30 days. If you scroll, you fail. Replace consumption with creation.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">05</div>
+      <h3>Read 30 Pages</h3>
+      <p>Non-fiction only. Feed your mind with substance, not noise. Knowledge compounds.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">06</div>
+      <h3>Daily Check-In</h3>
+      <p>Post your proof every day. Accountability is not optional — it's the system that makes this work.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stakes">
+  <div class="stakes pulse-border">
+    <h2>What Are The <span class="accent">Stakes?</span></h2>
+    <p>If you quit, you donate. If you skip, you pay. That's the deal.</p>
+    <div class="big-number">$100</div>
+    <p>Miss a day? That's $100 to a cause you hate. Your accountability partner chooses where it goes. Still want to snooze?</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-label">Questions</div>
+  <h2 class="section-title">Frequently<br>Asked</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>Do I really have to wake up at 5 AM every day?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes. Every single day for 30 days. Weekends included. The point isn't the time — it's the commitment. If you negotiate with yourself at 4:59 AM, you'll negotiate everywhere.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>What if I get sick or have an emergency?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Legitimate emergencies get a 48-hour pause. Document it. Communicate it. But "I'm tired" or "I had a long day" are not emergencies — they're excuses.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>How is the $100 penalty enforced?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>You pledge upfront via our platform. Your accountability partner validates your check-ins. Miss one without a valid pause, and the money goes to a cause you specifically selected as one you'd hate to support. Skin in the game.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>Can I choose my own accountability partner?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Absolutely. Bring someone you trust to keep you honest. Or we'll match you with someone who won't let you slide. Strangers make the toughest enforcers.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>What counts as exercise?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Anything that gets your heart rate up and makes you sweat for a full hour. Weightlifting, running, HIIT, martial arts, intense hiking. Walking your dog doesn't count. You know the difference.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">
+        <span>Is there a community or is this solo?</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Both. You're in a cohort of 50 people all doing the same 30 days. Daily check-ins are public within your cohort. You'll see others suffering alongside you. That shared pain is powerful fuel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-cta">
+  <h2>Stop Waiting.<br>Start <span class="glow">Suffering</span><br>On Purpose.</h2>
+  <p>Discipline is freedom. Comfort is a trap. Choose now.</p>
+  <button class="cta-button" onclick="document.querySelector('.stakes').scrollIntoView({behavior:'smooth'})">I'm In</button>
+</div>
+
+<footer>
+  &copy; 2026 30-Day Discipline Marathon &mdash; No refunds. No mercy. No excuses.
+</footer>
+
+<script>
+  const launchDate = new Date();
+  launchDate.setDate(launchDate.getDate() + 30);
+  launchDate.setHours(5, 0, 0, 0);
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = launchDate - now;
+
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '00';
+      document.getElementById('hours').textContent = '00';
+      document.getElementById('minutes').textContent = '00';
+      document.getElementById('seconds').textContent = '00';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('days').textContent = String(days).padStart(2, '0');
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const wasActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item.active').forEach(i => i.classList.remove('active'));
+      if (!wasActive) item.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
