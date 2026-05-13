@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-DAY DISCIPLINE MARATHON</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#0a0a0a;
+  --accent:#ff2e2e;
+  --accent2:#ffcc00;
+  --white:#fff;
+  --gray:#888;
+  --dark:#111;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding:2rem;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,46,46,.18) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 100%,rgba(255,204,0,.1) 0%,transparent 50%),
+    var(--bg);
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    0deg,transparent,transparent 49px,rgba(255,255,255,.03) 50px
+  );
+  pointer-events:none;
+}
+
+.hero__badge{
+  display:inline-block;
+  padding:.4rem 1.2rem;
+  border:2px solid var(--accent);
+  color:var(--accent);
+  font-family:'Oswald',sans-serif;
+  font-size:.85rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  animation:pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes pulse-border{
+  0%,100%{border-color:var(--accent);box-shadow:0 0 0 0 rgba(255,46,46,.4)}
+  50%{border-color:var(--accent2);box-shadow:0 0 20px 4px rgba(255,204,0,.15)}
+}
+
+.hero__title{
+  font-family:'Oswald',sans-serif;
+  font-weight:700;
+  font-size:clamp(3.5rem,10vw,9rem);
+  line-height:.95;
+  text-transform:uppercase;
+  letter-spacing:-.02em;
+}
+
+.hero__title span{
+  display:block;
+  color:var(--accent);
+  text-shadow:0 0 60px rgba(255,46,46,.5);
+}
+
+.hero__sub{
+  margin-top:1.5rem;
+  font-size:clamp(1rem,2vw,1.35rem);
+  color:var(--gray);
+  max-width:600px;
+  line-height:1.6;
+}
+
+.hero__cta{
+  margin-top:2.5rem;
+  display:inline-block;
+  padding:1rem 3rem;
+  background:var(--accent);
+  color:var(--white);
+  font-family:'Oswald',sans-serif;
+  font-size:1.2rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  transition:all .2s;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero__cta:hover{
+  background:var(--accent2);
+  color:var(--bg);
+  transform:scale(1.05);
+}
+
+.hero__cta::after{
+  content:'→';
+  margin-left:.5rem;
+  transition:transform .2s;
+}
+
+.hero__cta:hover::after{transform:translateX(4px)}
+
+/* ─── COUNTDOWN ─── */
+.countdown-section{
+  padding:5rem 2rem;
+  text-align:center;
+  background:var(--dark);
+  border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.countdown-section h2{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  margin-bottom:3rem;
+  color:var(--accent2);
+}
+
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:1.5rem;
+  flex-wrap:wrap;
+}
+
+.countdown__block{
+  min-width:120px;
+  padding:1.5rem 1rem;
+  border:2px solid var(--accent);
+  position:relative;
+}
+
+.countdown__block::before{
+  content:attr(data-label);
+  position:absolute;
+  top:-.7rem;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--dark);
+  padding:0 .5rem;
+  font-size:.7rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-family:'Oswald',sans-serif;
+}
+
+.countdown__num{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  font-weight:700;
+  line-height:1;
+  color:var(--white);
+}
+
+/* ─── ABOUT STRIP ─── */
+.about{
+  padding:5rem 2rem;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:2rem;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.about__card{
+  flex:1 1 260px;
+  max-width:320px;
+  padding:2.5rem 2rem;
+  border:1px solid rgba(255,255,255,.08);
+  background:var(--dark);
+  text-align:center;
+  transition:border-color .3s,transform .3s;
+}
+
+.about__card:hover{
+  border-color:var(--accent);
+  transform:translateY(-4px);
+}
+
+.about__card h3{
+  font-family:'Oswald',sans-serif;
+  font-size:1.5rem;
+  margin-bottom:.75rem;
+  color:var(--accent2);
+}
+
+.about__card p{
+  color:var(--gray);
+  line-height:1.6;
+  font-size:.95rem;
+}
+
+/* ─── FORM ─── */
+.form-section{
+  padding:5rem 2rem;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(255,46,46,.12) 0%,transparent 60%),
+    var(--bg);
+}
+
+.form-section h2{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(2rem,5vw,3.5rem);
+  text-transform:uppercase;
+  margin-bottom:.75rem;
+}
+
+.form-section p.sub{
+  color:var(--gray);
+  margin-bottom:3rem;
+  font-size:1.05rem;
+}
+
+.app-form{
+  max-width:520px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:1.25rem;
+}
+
+.app-form label{
+  text-align:left;
+  font-family:'Oswald',sans-serif;
+  font-size:.85rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--gray);
+}
+
+.app-form input,
+.app-form select,
+.app-form textarea{
+  width:100%;
+  padding:.85rem 1rem;
+  background:var(--dark);
+  border:1px solid rgba(255,255,255,.1);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  font-size:1rem;
+  outline:none;
+  transition:border-color .25s,box-shadow .25s;
+}
+
+.app-form input:focus,
+.app-form select:focus,
+.app-form textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(255,46,46,.15);
+}
+
+.app-form select{
+  appearance:none;
+  cursor:pointer;
+}
+
+.app-form textarea{resize:vertical;min-height:90px}
+
+.app-form .row{display:flex;gap:1.25rem}
+.app-form .row > div{flex:1}
+
+.btn-submit{
+  padding:1rem;
+  background:var(--accent);
+  color:var(--white);
+  font-family:'Oswald',sans-serif;
+  font-size:1.15rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  border:none;
+  cursor:pointer;
+  transition:all .25s;
+}
+
+.btn-submit:hover{background:var(--accent2);color:var(--bg)}
+
+/* success overlay */
+.success-msg{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1rem;
+  animation:fadeUp .5s ease forwards;
+}
+
+.success-msg .check{
+  width:72px;height:72px;
+  border-radius:50%;
+  border:3px solid var(--accent2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;
+  animation:pop .4s ease;
+}
+
+.success-msg h3{
+  font-family:'Oswald',sans-serif;
+  font-size:1.8rem;
+  color:var(--accent2);
+}
+
+.success-msg p{color:var(--gray);max-width:360px;line-height:1.5}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes pop{
+  0%{transform:scale(0)}
+  70%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+/* ─── FAQ ─── */
+.faq-section{
+  padding:5rem 2rem;
+  max-width:760px;
+  margin:0 auto;
+}
+
+.faq-section h2{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(2rem,4vw,3rem);
+  text-transform:uppercase;
+  text-align:center;
+  margin-bottom:3rem;
+}
+
+.faq-item{
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.faq-item__q{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.25rem 0;
+  background:none;
+  border:none;
+  color:var(--white);
+  font-family:'Oswald',sans-serif;
+  font-size:1.1rem;
+  letter-spacing:.04em;
+  text-align:left;
+  cursor:pointer;
+  transition:color .2s;
+}
+
+.faq-item__q:hover{color:var(--accent)}
+
+.faq-item__q .icon{
+  font-size:1.4rem;
+  transition:transform .3s;
+  flex-shrink:0;
+  margin-left:1rem;
+  color:var(--accent);
+}
+
+.faq-item.open .faq-item__q .icon{transform:rotate(45deg)}
+
+.faq-item__a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .35s ease,padding .35s ease;
+  color:var(--gray);
+  line-height:1.65;
+  font-size:.95rem;
+}
+
+.faq-item.open .faq-item__a{
+  max-height:300px;
+  padding-bottom:1.25rem;
+}
+
+/* ─── FOOTER ─── */
+footer{
+  text-align:center;
+  padding:3rem 2rem;
+  border-top:1px solid rgba(255,255,255,.06);
+  color:var(--gray);
+  font-size:.8rem;
+  letter-spacing:.05em;
+}
+
+footer span{color:var(--accent);font-weight:700}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:600px){
+  .countdown__block{min-width:90px;padding:1rem .75rem}
+  .app-form .row{flex-direction:column;gap:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero__badge">Accept The Challenge</div>
+  <h1 class="hero__title">
+    30-DAY<br><span>DISCIPLINE</span><br>MARATHON
+  </h1>
+  <p class="hero__sub">
+    No excuses. No shortcuts. 30 days of relentless self-discipline that will
+    rewire your habits and forge an unbreakable version of you.
+  </p>
+  <a href="#register" class="hero__cta">Register Now</a>
+</section>
+
+<!-- ═══════ COUNTDOWN ═══════ -->
+<section class="countdown-section" id="countdown">
+  <h2>Marathon Starts In</h2>
+  <div class="countdown">
+    <div class="countdown__block" data-label="Days">
+      <div class="countdown__num" id="cd-days">00</div>
+    </div>
+    <div class="countdown__block" data-label="Hours">
+      <div class="countdown__num" id="cd-hours">00</div>
+    </div>
+    <div class="countdown__block" data-label="Minutes">
+      <div class="countdown__num" id="cd-mins">00</div>
+    </div>
+    <div class="countdown__block" data-label="Seconds">
+      <div class="countdown__num" id="cd-secs">00</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT CARDS ═══════ -->
+<section class="about">
+  <div class="about__card">
+    <h3>Daily Missions</h3>
+    <p>A new discipline challenge every single day — physical, mental, and emotional. You complete it or you're out.</p>
+  </div>
+  <div class="about__card">
+    <h3>Accountability</h3>
+    <p>A private crew of like-minded warriors. Daily check-ins. Zero place to hide from your commitments.</p>
+  </div>
+  <div class="about__card">
+    <h3>Transformation</h3>
+    <p>By day 30 you won't recognize yourself. Stronger focus, iron willpower, habits that stick for life.</p>
+  </div>
+</section>
+
+<!-- ═══════ REGISTRATION FORM ═══════ -->
+<section class="form-section" id="register">
+  <h2>Claim Your Spot</h2>
+  <p class="sub">Spots are limited. Fill the form and commit.</p>
+
+  <form class="app-form" id="regForm">
+    <div class="row">
+      <div>
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" required placeholder="David">
+      </div>
+      <div>
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" required placeholder="Goggins">
+      </div>
+    </div>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" required placeholder="you@warrior.com">
+
+    <label for="level">Current Discipline Level</label>
+    <select id="level" required>
+      <option value="" disabled selected>Select your level</option>
+      <option value="beginner">Beginner — I struggle with consistency</option>
+      <option value="intermediate">Intermediate — I have some routines</option>
+      <option value="advanced">Advanced — Bring the pain</option>
+    </select>
+
+    <label for="why">Why do you want this?</label>
+    <textarea id="why" placeholder="I'm done making excuses..."></textarea>
+
+    <button type="submit" class="btn-submit">I'm In →</button>
+  </form>
+
+  <div class="success-msg" id="successMsg">
+    <div class="check">✓</div>
+    <h3>You're In!</h3>
+    <p>Check your email for the welcome pack. Day 1 starts soon — prepare yourself.</p>
+  </div>
+</section>
+
+<!-- ═══════ FAQ ═══════ -->
+<section class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <button class="faq-item__q">
+      What happens if I miss a day?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-item__a">
+      One missed day = a penalty challenge the next day. Two missed days and you're
+      out. This is a marathon, not a stroll. Treat every day like it's the only one that matters.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-item__q">
+      How much time does it take per day?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-item__a">
+      Expect 30–60 minutes daily. Some days will be quicker, others will push you
+      hard. The point isn't the time — it's the consistency and intensity.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-item__q">
+      Is there a fee?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-item__a">
+      The marathon is completely free. Your only currency is effort and commitment.
+      We believe discipline shouldn't have a paywall.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-item__q">
+      Can I join after it starts?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-item__a">
+      No. The marathon begins on the start date and runs for exactly 30 days.
+      Latecomers break the collective energy. Register now or wait for the next cohort.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-item__q">
+      What kind of challenges are involved?
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-item__a">
+      A mix of physical training, cold exposure, digital detox sessions, focused
+      deep-work blocks, gratitude journaling, and accountability partner check-ins.
+      Every day is different. Every day matters.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <span>30-DAY DISCIPLINE MARATHON</span> &nbsp;·&nbsp; No excuses &nbsp;·&nbsp; &copy; 2026
+</footer>
+
+<script>
+// ─── Countdown Timer ───
+(function(){
+  const target = new Date();
+  target.setDate(target.getDate() + 30);
+  target.setHours(0,0,0,0);
+
+  function tick(){
+    const now = new Date();
+    let diff = Math.max(0, target - now);
+
+    const d = Math.floor(diff / 86400000); diff %= 86400000;
+    const h = Math.floor(diff / 3600000);  diff %= 3600000;
+    const m = Math.floor(diff / 60000);    diff %= 60000;
+    const s = Math.floor(diff / 1000);
+
+    document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// ─── Form → Success Message ───
+document.getElementById('regForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  this.style.display = 'none';
+  document.querySelector('.form-section p.sub').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'flex';
+});
+
+// ─── FAQ Accordion ───
+document.querySelectorAll('.faq-item__q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    item.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
